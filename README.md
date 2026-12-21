@@ -1,19 +1,19 @@
-# ticket-routing
+# Классификация заявок
 
-Classify incoming service tickets with naive Bayes.
+Классификатор на основе наивного Байеса распределяет короткие сообщения по категориям и может оставить заявку без категории, если признаков мало.
 
-## Run
+## Запуск
 
 ```sh
 python3 app.py 'refund invoice'
 ```
 
-## Verify
+Примеры вымышленные. Проверки подтверждают поведение на контрольных фразах, а не точность на реальном потоке заявок.
+
+## Проверка
 
 ```sh
 python3 app.py --check
 ```
 
-The model uses synthetic sample text and can abstain. Its checks do not establish production accuracy.
-
-AI assistance was used in preparing this repository.
+При подготовке проекта использовался ИИ.
