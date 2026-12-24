@@ -67,13 +67,18 @@ def split(data, seed=SEED):
     return data.loc[~mask].copy(), data.loc[mask].copy()
 
 
+def word_model():
+    """Reference model used by both the CLI and the notebook."""
+    return make_pipeline(
+        TfidfVectorizer(ngram_range=(1, 2), min_df=2),
+        LogisticRegression(C=1.0, max_iter=500),
+    )
+
+
 def evaluate(train, test):
     models = {
         "majority": DummyClassifier(strategy="most_frequent"),
-        "tfidf_logreg": make_pipeline(
-            TfidfVectorizer(ngram_range=(1, 2), min_df=2),
-            LogisticRegression(C=1.0, max_iter=500),
-        ),
+        "tfidf_logreg": word_model(),
     }
     out = test.copy()
     rows = []
